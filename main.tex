@@ -1,0 +1,91 @@
+
+
+% This is a modified version of Springer's LNCS template suitable for anonymized MICCAI 2025 main conference submissions. 
+% Original file: samplepaper.tex, a sample chapter demonstrating the LLNCS macro package for Springer Computer Science proceedings; Version 2.21 of 2022/01/12
+
+\documentclass[runningheads]{llncs}
+%
+\usepackage[T1]{fontenc}
+% T1 fonts will be used to generate the final print and online PDFs,
+% so please use T1 fonts in your manuscript whenever possible.
+% Other font encodings may result in incorrect characters.
+%
+\usepackage{graphicx,verbatim}
+% Used for displaying a sample figure. If possible, figure files should
+% be included in EPS format.
+
+\usepackage{xcolor}
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{TODO: #1}}}
+
+
+%
+% If you use the hyperref package, please uncomment the following two lines
+% to display URLs in blue roman font according to Springer's eBook style:
+%\usepackage{color}
+%\renewcommand\UrlFont{\color{blue}\rmfamily}
+%\urlstyle{rm}
+%
+\begin{document}
+%
+%\title{Automated Detection of Incidental Findings in Abdominal CT Scans Using RAG and VLM}
+\title{INFORM-CT: Integrating LLMs and VLMs for Incidental Findings Management in Abdomen CT}
+%
+\begin{comment}  %% Removed for anonymized MICCAI 2025 submission
+\author{First Author\inst{1}\orcidID{0000-1111-2222-3333} \and
+Second Author\inst{2,3}\orcidID{1111-2222-3333-4444} \and
+Third Author\inst{3}\orcidID{2222--3333-4444-5555}}
+%
+\authorrunning{F. Author et al.}
+% First names are abbreviated in the running head.
+% If there are more than two authors, 'et al.' is used.
+%
+\institute{Princeton University, Princeton NJ 08544, USA \and
+Springer Heidelberg, Tiergartenstr. 17, 69121 Heidelberg, Germany
+\email{lncs@springer.com}\\
+\url{http://www.springer.com/gp/computer-science/lncs} \and
+ABC Institute, Rupert-Karls-University Heidelberg, Heidelberg, Germany\\
+\email{\{abc,lncs\}@uni-heidelberg.de}}
+
+\end{comment}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{TODO: #1}}}
+% \usepackage[colorinlistoftodos]{todonotes}
+
+\author{Idan Tankel, Nir mazor, Rafi Brada, Christina Lebedis, Guy Ben Yossef}  %% Added for anonymized MICCAI 2025 submission
+\authorrunning{Tankel et al.}
+\institute{GE Healthcare \\
+    \email{itankel@outlook.com}}
+    % \email{guybeny@gmail.com}
+
+    
+\maketitle              % typeset the header of the contribution
+%
+\begin{abstract}
+
+\input{abstract}
+
+\keywords{Incidental Findings Detection \and Abdominal CT \and Vision-Language Models \and Planner-Executor Framework \and Clinical Guidelines}
+
+
+% Authors must provide keywords and are not allowed to remove this Keyword section.
+
+\end{abstract}
+%
+%
+%
+\input{sections/intro}
+
+% \input{sections/related_work}
+
+\input{sections/methods}
+
+\input{sections/exps}
+
+\input{sections/discussion}
+
+\input{sections/appendix}
+%
+\bibliographystyle{splncs04}
+\bibliography{main}
+
+\end{document}
+

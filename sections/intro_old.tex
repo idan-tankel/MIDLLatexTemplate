@@ -1,0 +1,27 @@
+\section{Introduction}
+
+%Incidental findings on abdominal CT scans are often unintentionally discovered during imaging for unrelated reasons. These findings may have important clinical implications. 
+Incidental findings on abdominal CT scans are common and may have important clinical implications. Therefore, it is crucial to report these findings in an actionable manner, adhering to established guidelines.
+%
+Virtually every scan reveals incidental findings, making it essential to distinguish significant findings from background noise. This paper aims to address the clinical concern of managing the overwhelming number of findings, especially in older individuals where incidental findings are prevalent.
+% 
+%Traditional methods for detecting incidental findings rely heavily on manual inspection by radiologists, which can be time-consuming and prone to variability.
+Traditional methods, which rely heavily on manual inspection by radiologists, can be time-consuming and subject to variability. 
+
+
+
+% method overview:
+Recent advances in machine learning have introduced opportunities for novel approaches to improve the accuracy and efficiency, for incidental findings reporting. These approaches leverage state-of-the-art large language models (LLMs) and vision-language models (VLMs) to analyze medical images and associated textual data. By integrating these advanced models, it is possible to improve the detection of abnormalities and provide more reliable diagnostic tools. In this paper, we propose a novel framework based on LLM combined with VLM in an agent framework, particularly of a plan-and-execute style, to further improve the efficiency and precision of incidental findings analysis in abdominal CT imaging.
+
+% summary of exps:
+% We demonstrate the effectiveness of our proposed framework through extensive experiments on benchmark datasets, including the LiTS~\cite{bilic2023liver} and KiTS~\cite{heller2023kits21} datasets, as well as an internal benchmark including multiple organs in abdominal CT. Our results show that the integration of LLMs and VLMs in a plan-and-execute agent framework significantly outperforms traditional methods and existing pure VLM-based approaches in terms of accuracy and efficiency. Specifically, our method achieves higher accuracy in predicting risk levels associated with abdominal incidental findings, providing detailed and interpretable outputs that align closely with clinical guidelines. Additionally, we evaluate the interpretability of our model's outputs, comparing them to expert-annotated ground truth paths and demonstrating their clinical relevance. These findings highlight the potential of our approach to improve incidental findings detection and risk assessment in real-world clinical settings.
+
+% contributions:
+Our contributions are as follows:
+(i) We are the first to propose an incidental findings pipeline for the entire abdominal region, based on an LLM and VLM agentic approach. This pipeline is general, automatically created, and adheres to clinical protocols and guidelines. 
+(ii) We propose a plan-and-execute program generation method, which starts from a PDF and other documents, and automatically generates and executes a robust Python program with visual subroutines (base functions) that predict risk levels. 
+(iii) We introduce a benchmark and a new method for creating test examples for incidental findings recommendations, based on abdominal reports and scans. %We also provide a benchmark including incidental findings annotations to evaluate automatic incidental findings reporting methods.
+
+% organization of paper:
+% The rest of this paper is organized as follows.
+% Sec.~\ref{sec:related_work} reviews existing research in incidental findings detection, vision-language (multimodal) learning in medical imaging, and planner-executor systems. Sec.\ref{sec:method} describes our proposed method, including the parsing of guidelines, the planner-executor framework, and the development of the labeler. Sec.\ref{sec:exps} presents our experimental setup and results, demonstrating the effectiveness of our method on benchmark datasets. Sec.~\ref{sec:discussion} summarizes the findings, discusses the implications of our work, and outlines potential future research directions. 

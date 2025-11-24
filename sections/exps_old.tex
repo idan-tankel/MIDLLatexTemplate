@@ -1,0 +1,90 @@
+\section{Experiments}
+\label{sec:exps}
+\TODO{}
+
+
+\subsection{Predicting Risk in Liver Incidental Findings}
+To evaluate the effectiveness of our method in predicting the risk associated with liver incidental findings, we used a dataset of abdominal CT scans from the LiTS - Liver Tumor Segmentation Challenge \cite{bilic2019liver}. The LiTS dataset includes 3D CT scans with annotations for liver and liver tumor segmentation. Specifically, the training dataset contains 130 CT scans, and the test dataset contains 70 CT scans, provided by various clinical sites around the world.
+
+This dataset was further annotated by medical experts to determine risk level recommendations. These annotations were then matched against our model output, which includes detailed risk assessments and imaging feature similarities. An example of the model output is shown below:
+
+\begin{verbatim}
+{
+    "risk_level": "Benign, no further follow-up",
+    "imaging_feature_type": "Benign",
+    "lesion_size": 1.5828722289175436,
+    "imaging_features_similarities": {
+        "Benign": "-0.035563137",
+        "Suspicious": "-0.20437925",
+        "Flash-filling": "-0.121526316"
+    },
+    "background_risk": false
+}
+\end{verbatim}
+
+Our model was evaluated against two baseline models designed to solve the same task: MERLIN, a Vision Language Model (VLM) similar to CLIP, and RadFM, a multimodal model. To evaluate MERLIN, we tested each 3D scan against each possible risk level assessment and selected the risk level that provided the highest cosine similarity score. For RadFM, we provided a scan and an instruction to provide a risk level assessment for the liver, and matched the generated text to the ground truth risk level annotated by the medical expert. We compared these baselines to two versions of our method: one with a pretrained Labeler and one with a fine-tuned Labeler.
+
+\subsubsection{Interpretability Evaluation}
+To assess the interpretability of the model output, we compared the ground truth decision path that should be traced for arriving at the correct risk level recommendation with the natural language explanations provided by the baseline models. This evaluation helps in understanding how well the models can explain their predictions in a clinically meaningful way. Our method's output includes a detailed path through the decision tree, which can be directly compared to the expert-annotated ground truth path. In contrast, the baseline models provide natural language explanations that are evaluated for their alignment with the ground truth recommendations.
+
+The results, shown in Table~\ref{tab:liver_kidney_risk}, indicate that our method not only achieves high accuracy in risk prediction but also provides interpretable outputs that align closely with clinical guidelines, enhancing its utility in a clinical setting.
+
+
+\input{tables/liver_kidney_risk}
+
+\subsection{Predicting Risk in Kidney Incidental Findings}
+We repeated a similar test procedure for the kidney dataset from the 2023 Kidney and Kidney Tumor Segmentation Challenge (KiTS23) \cite{kits23}. The KiTS23 dataset includes 3D CT scans with annotations for kidney, renal tumors, and renal cysts. Specifically, the training dataset contains 489 cases, and the test dataset contains 110 cases, provided by various clinical sites.
+
+This dataset was further annotated by medical experts to determine risk level recommendations. These annotations were then matched against our model output, similar to the procedure used for the liver dataset. Our model was evaluated against the same baseline models, MERLIN and RadFM, and compared to two versions of our method: one with a pretrained Labeler and one with a fine-tuned Labeler. The results of this comparison are shown in the table~\ref{tab:liver_kidney_risk}.
+
+
+\subsection{Predicting Risk for Multi-organ Findings}
+To simulate a real-world scenario where multiple assessments need to be inspected, we conducted an internal benchmark focusing on guidelines from nine different organs. This benchmark included hospital customizations and provided risk assessments for 222 scans, each containing findings from a group of nine organs, including Prostate, Liver, Renal, Gallbladder \& Biliary, Colon, Pancreas, Uterus, Bladder, and Lung.
+
+For each scan, our method was used to generate risk level recommendations based on the guidelines. The results were compared with "correct" risk-level recommendations that were extracted from reports, as detailed below. This evaluation helps to understand the effectiveness of our method in a comprehensive clinical setting, where multiple organs and their associated risks need to be evaluated simultaneously.
+
+\subsubsection{Extracting "correct" risk levels from reports.}
+To extract the "correct" risk levels from reports, we followed a systematic approach. First, we obtained a report created by a radiologist for each scan, which includes detailed observations and risk assessments based on the radiologist's expertise. Next, we generated a list of all possible paths in the decision tree by traversing it, with each path representing a sequence of checks and decisions leading to a specific risk level recommendation. We then used LLM (GPT-4 based) to review the radiology report and select the best path (label) that matches the report. The LLM analyzes the report's content and compares it with the possible paths in the decision tree to determine the most accurate risk level recommendation. This selected path is considered the "correct" label for the scan, which we use to test both the baseline and developed models. An example of the selection and explanation provided by LLM for a sample report is shown in Fig.~\ref{fig:synthetic_gt}. This process ensures that the "correct" risk levels are accurately extracted and used for evaluating the performance of our method.
+%
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/gen_gt.png}
+    \caption{Example of the selection and explanation provided by LLM (GPT-4 based) for a sample report. The figure illustrates how the LLM reviews the radiology report and selects the best matching path in the decision tree (all paths are marked as `Labels`), which is then used as the "correct" label for evaluating the models.}
+    \label{fig:synthetic_gt}
+\end{figure}
+%
+The results of matching the risk predictions of our models, as well as the MERLIN model, are shown in Table.~\ref{tab:multiorgan_classification}
+~\input{tables/multiorgan_findings}
+
+\subsection{Ablation}
+The ablation study is designed to evaluate the contribution of the internal components of the model. The most significant component to evaluate is segmentation, as it involves the use of external models such as the TotalSegmentor~\cite{wasserthal2023totalsegmentator}. Specifically, we compared the performance of a reduced model version that utilizes only the predictions of segmentation models, without the logic and other base functions, against the full agent model. This comparison was performed using our internal benchmark, focusing on the Liver and Lung. The results are summarized in Table~\ref{tab:ablation}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Organ} & \textbf{Segmentation Only} & \textbf{Labeler Only} & \textbf{Image-Processing Only} & \textbf{Full Model} \\ \hline
+Liver          & --                         & --                    & --                             & --                  \\ \hline
+Lung           & --                         & --                    & --                             & --                  \\ \hline
+\end{tabular}
+\caption{Ablation Study Results on Internal Benchmark}
+\label{tab:ablation}
+\end{table}
+
+\subsection{Analysis}
+The results indicate that our method can effectively handle multi-organ assessments, providing accurate and interpretable risk level recommendations between different organs. This demonstrates the potential of our approach to be used in real-world clinical scenarios, enhancing the efficiency and accuracy of incidental findings detection and risk assessment.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/result_liver_figure.png}
+    \caption{XXXX.....}
+    \label{fig:results_liver}
+\end{figure}
+%
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/result_renal_figure.png}
+    \caption{XXXX.....}
+    \label{fig:results_renal}
+\end{figure}
+%
