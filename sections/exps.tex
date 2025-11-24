@@ -30,11 +30,11 @@ This selected path is considered the "correct" recommendation for the scan (the 
 % %
 
 
-\subsection{Evaluation of INFORM-CT}
+\subsection{Evaluation of BRIF}
 \label{sec:eval_informct}
 
 \subsubsection{Implementation details.}
- We utilized the CLAUDE 3.5 LLM~\cite{anthropic2024claude} to intelligently translate the logic described in the guidelines into code. For example, the guidelines might specify that a mass is "Homogeneous (thin or imperceptible wall, no mural nodule, septa, or calcification)." This description needs to be converted into code that operates the base functions. The logic of "or" and "not," as well as the computation of attributes such as "thin," "thick," and "calcification," are all handled by the base functions and orchestrated by the program.
+ We utilized the CLAUDE 3.5 LLM~\cite{anthropic2024claude} to intelligently translate the logic described in the guidelines into code. For example, the guidelines might specify that a mass is "Homogeneous (thin or imperceptible wall, no mural nodule, septa, or calcification)." This description needs to be converted into code that operates the base functions. The logic of "or" and "not", as well as the computation of attributes such as "thin", "thick", and "calcification" are all handled by the base functions and orchestrated by the program.
 %
 We implemented most of the image processing functions using standard Python libraries. For running MERLIN as a labeler to obtain higher-level attributes, we computed the cosine similarity of the entire 3D scan matched to a set of labels that cover all possible values of this attribute. 
 %
@@ -43,7 +43,7 @@ We were limited in this implementation by the variety of available strong segmen
 All programs were automatically generated from a PDF containing guidelines. Our experiments included guidelines from the ACR, but any adjustment of these guidelines according to specific hospital protocols, as well as guidelines from different radiology organizations (e.g., the ESR - European Society of Radiology), can be accommodated.
 
 \subsubsection{Baseline Evaluation Using MERLIN Model.} 
-Our model was evaluated against the MERLIN baseline~\cite{blankemeier2024merlin}, a Vision Language Model similar to CLIP. To evaluate MERLIN, we listed all the possible paths in the decision tree, concatenating the text in the nodes. We also included the patient background information (such as age and risk factor), as it was provided to INFORM-CT, to ensure a fair comparison. For each decision path combined with the background information, we computed the cosine similarity and selected the path with the highest score as the prediction of the MERLIN model.
+Our model was evaluated against the MERLIN baseline~\cite{blankemeier2024merlin}, a Vision Language Model similar to CLIP. To evaluate MERLIN, we listed all the possible paths in the decision tree, concatenating the text in the nodes. We also included the patient background information (such as age and risk factor), as it was provided to BRIF, to ensure a fair comparison. For each decision path combined with the background information, we computed the cosine similarity and selected the path with the highest score as the prediction of the MERLIN model.
 
 \input{tables/multiorgan_findings}
 \subsubsection{Analysis.} The results of matching the recommendation predictions of our models, as well as the MERLIN model (as mentioned above), are shown in Table~\ref{tab:multiorgan_classification}. 
@@ -53,10 +53,10 @@ The results indicate that our method can effectively handle the automatic manage
 %
 We also evaluated the correctness of decisions made along the way, namely the path in the decision tree that yielded the recommendation. This is the explainable part of our model, and this evaluation sheds light on how explainable the model is and how well it matches the correct explanation computed from the report (as explained in Section \ref{sec:Multi-Organ Benchmark}). The results, as shown in Table~\ref{tab:ablation}, indicate that the model explanation matches those provided in the report for the majority of cases, while the MERLIN model has a very weak explanatory aspect.
 
-Finally, we turn to assess the contribution of the internal components of the model on performance. Specifically, we evaluate the contribution of the segmentation base functions through an ablation study. In Table~\ref{tab:ablation}, we present the recommendation accuracy (in percentage) of an ablated INFORM-CT model in which 
-%lesion size categorization is also performed by MERLIN. 
-segmentation tasks are converted to text and are also performed by MERLIN. 
-Comparing this ablated model to the full INFORM-CT reveals that the segmentation component is critical to the success of the model and cannot be replaced by the VLM. However, the VLM and image processing routines are also crucial components of INFORM-CT, leading to the conclusion that the whole is greater than the sum of its parts.
+Finally, we turn to assess the contribution of the internal components of the model on performance. Specifically, we evaluate the contribution of the segmentation base functions through an ablation study. In Table~\ref{tab:ablation}, we present the recommendation accuracy (in percentage) of an ablated BRIF model in which segmentation tasks are converted to text and are also performed by MERLIN. 
+Comparing this ablated model to the full BRIF reveals that the segmentation component is critical to the success of the model and cannot be replaced by the VLM. However, the VLM and image processing routines are also crucial components of BRIF, leading to the conclusion that the whole is greater than the sum of its parts.
+
+
 
 \begin{figure}[t]
     \centering
@@ -66,7 +66,7 @@ Comparing this ablated model to the full INFORM-CT reveals that the segmentation
         \textbf{(A)} & \textbf{(B)} \\
     \end{tabular}
     \caption{
-    Predictions of the INFORM-CT model for scans, adhering to ACR guidelines for the management of incidental findings. Process and results are shown for the liver (A), renal (B). Selected tree trajectory is shown as output, and final recommendation is marked magenta color. Zoom in for better visualization. %\TODO{change "decision" to "recommendation"}
+    Predictions of the BRIF model for scans, adhering to ACR guidelines for the management of incidental findings. Process and results are shown for the liver (A), renal (B). Selected tree trajectory is shown as output, and final recommendation is marked magenta color. Zoom in for better visualization. %\TODO{change "decision" to "recommendation"}
     }
     \label{fig:combined_results}
 \end{figure}
@@ -77,7 +77,7 @@ Comparing this ablated model to the full INFORM-CT reveals that the segmentation
 \begin{tabular}{|c|c|c|}
 \hline
 \multicolumn{3}{|c|}{\textbf{Explanation Evaluation}} \\ \hline
-\textbf{} & \textbf{INFORM-CT} & \textbf{Pure MERLIN} \\ \hline
+\textbf{} & \textbf{BRIF} & \textbf{Pure MERLIN} \\ \hline
 Acc  & 54.76                 & 4.76                  \\ \hline
 \end{tabular}
 \hspace{0.5cm} % Add space between the two tables
@@ -88,7 +88,7 @@ Acc  & 54.76                 & 4.76                  \\ \hline
 Acc  & 63.09                 & 20.45                  \\ \hline
 \end{tabular}
 \caption{
-Additional evaluation for the incidental finding management of the liver. The explanatory part of the model is shown on the left, displaying the accuracy of the decision trajectory for obtaining the final recommendation matched to the reasons provided in the report. On the right is a comparison of the full and ablated INFORM-CT, where the segmentation base routine is removed and replaced by the VLM.
+Additional evaluation for the incidental finding management of the liver. The explanatory part of the model is shown on the left, displaying the accuracy of the decision trajectory for obtaining the final recommendation matched to the reasons provided in the report. On the right is a comparison of the full and ablated BRIF, where the segmentation base routine is removed and replaced by the VLM.
 }
 \label{tab:ablation}
 \end{table}

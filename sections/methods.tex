@@ -1,7 +1,7 @@
 \section{Method}
 \label{sec:method}
 
-The proposed method aims to automate the management of incidental findings on abdominal CT scans for multiple abdominal organs, based on PDFs of medical guidelines. This entire process, which we call INFORM-CT (\textbf{In}cidental \textbf{F}indings \textbf{O}ptimization and \textbf{R}eporting \textbf{M}anagement - CT), is performed end-to-end automatically using our planner-executor framework. The framework utilises the parsed guidelines (stored in a JSON file) and available protocols to generate and execute the necessary code for inspection.
+The proposed method aims to automate the management of incidental findings on abdominal CT scans for multiple abdominal organs, based on PDFs of medical guidelines. This entire process is performed end-to-end automatically using our planner-executor framework. The framework utilizes the parsed guidelines (stored in a JSON file) and available protocols to generate and execute the necessary code for inspection.
 
 \subsection{Parsing Guidelines}
 \vspace{-0.1cm}
@@ -32,7 +32,7 @@ The parsed JSON file contains structured information extracted from the guidelin
 \subsection{Planner-Executor Framework}
 Using the parsed guidelines (stored in a JSON file) and available protocols, we implemented a planner-executor framework:
 \begin{itemize}
-    \item \textit{Planner}: The planner, a ReAct agent based on Claude 3.5~\cite{anthropic2024claude} (selected for its strong code generation capabilities), generates a Python script using a set of predefined base functions. It utilizes the parsed guidelines to create the script.
+    \item \textit{Planner}: The planner, a ReAct \cite{Yao2022ReActSR} agent set up on Claude 3.5~\cite{anthropic2024claude} (selected for its strong code generation capabilities), generates a Python script using a set of predefined base functions. It utilizes the parsed guidelines to create the script.
     \item \textit{Executor}: The executor runs the generated Python script, triggering the inner base functions.
 \end{itemize}
 
@@ -67,8 +67,8 @@ To generate a code representation of each incidental findings management procedu
 The generation process works in an interactive manner, involving a multi-turn conversation with the LLM. The steps are as follows:
 \begin{enumerate}
     \item \textit{Initial Draft Generation:} The agent generates a preliminary draft of the program out of the decision tree.
-    \item \textit{Execution and Feedback:} The draft is then executed, and feedback is generated. During this step, a STOP criterion is also evaluated to determine if the process should continue.
-    \item \textit{Iterative Refinement:} If the STOP criterion is not met, another call to the LLM is made to re-generate the code based on the feedback. The method then returns to step 2, iterating through these steps until the final program is produced.
+    \item \textit{Execution and Feedback:} After executing the draft, the system generates feedback and evaluates a STOP criterion to decide whether to continue. This criterion assesses both syntactic correctness and semantic validity of the generated code.
+    \item \textit{Iterative Refinement:} If the STOP criterion is not met, another call to the LLM is made to regenerate the code based on the feedback. The method then returns to step 2, iterating through these steps until the final program is produced.
 \end{enumerate}
 
 
