@@ -59,14 +59,38 @@
 \maketitle
 
 \begin{abstract}
-This is a great paper and it has a concise abstract.
+
+Incidental findings in CT scans, though often benign, can have significant clinical implications and should be reported following established guidelines. Traditional manual inspection by radiologists is time-consuming and variable.
+%
+This paper proposes a novel framework that leverages large language models (LLMs) and foundational vision-language models (VLMs) in a plan-and-execute agentic approach to improve the efficiency and precision of incidental findings detection, classification, and reporting for abdominal CT scans. Given medical guidelines for abdominal organs, the process of managing incidental findings is automated through a planner-executor framework. The planner, based on LLM, generates Python scripts using predefined base functions, while the executor runs these scripts to perform the necessary checks and detections, via VLMs, segmentation models, and image processing subroutines. 
+
+We demonstrate the effectiveness of our approach through experiments on a CT abdominal benchmark for three organs, in a fully automatic end-to-end manner. Our results show that the proposed framework outperforms existing pure VLM-based approaches in terms of accuracy and efficiency. 
+
+% \keywords{Incidental Findings Detection \and Abdominal CT \and Vision-Language Models \and Planner-Executor Framework \and Clinical Guidelines}
+
+
 \end{abstract}
 
 \begin{keywords}
-List of keywords, comma separated.
+Incidental Findings Detection, Abdominal CT, Vision-Language Models, Planner-Executor Framework, Clinical Guidelines
 \end{keywords}
 
-\section{Introduction}
+% \section{Introduction}
+
+\input{sections/intro}
+
+% \input{miccai_2025/sections/related_work}
+
+\input{sections/methods}
+
+\input{sections/exps}
+
+
+\input{sections/discussion}
+
+
+
+\newpage
 
 This is where the content of your paper goes.  Some random
 notes\footnote{Random footnote are discouraged}:
@@ -133,7 +157,7 @@ $y\leftarrow 0$\;
 \midlacknowledgments{We thank a bunch of people.}
 
 
-\bibliography{midl-samplebibliography}
+\bibliography{miccai_2025/main}
 
 
 \appendix

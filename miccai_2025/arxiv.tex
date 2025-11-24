@@ -1,0 +1,99 @@
+
+
+% This is a modified version of Springer's LNCS template suitable for anonymized MICCAI 2025 main conference submissions. 
+% Original file: samplepaper.tex, a sample chapter demonstrating the LLNCS macro package for Springer Computer Science proceedings; Version 2.21 of 2022/01/12
+
+\documentclass[runningheads]{llncs}
+%
+\usepackage[T1]{fontenc}
+% T1 fonts will be used to generate the final print and online PDFs,
+% so please use T1 fonts in your manuscript whenever possible.
+% Other font encodings may result in incorrect characters.
+%
+\usepackage{graphicx,verbatim}
+% Used for displaying a sample figure. If possible, figure files should
+% be included in EPS format.
+
+\usepackage{xcolor}
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{TODO: #1}}}
+
+
+%
+% If you use the hyperref package, please uncomment the following two lines
+% to display URLs in blue roman font according to Springer's eBook style:
+%\usepackage{color}
+%\renewcommand\UrlFont{\color{blue}\rmfamily}
+%\urlstyle{rm}
+%
+\begin{document}
+%
+%\title{Automated Detection of Incidental Findings in Abdominal CT Scans Using RAG and VLM}
+
+\title{A BRIF: Agentic approach for BRidging LLMs and VLMs for Incidental Findings management in Abdomen CT}
+%
+% \title{}
+% \title{INFRA-CT: INcidental Findings Radiology Agent for Abdominal Computed Tomography}
+% \title{LLM and VLM Agentic Pipeline for Incidental Findings Management in Abdominal CT}
+% \title{AutoIF: An End-to-End Agentic Pipeline for Guideline-Conformant Incidental Findings Management in Abdominal CT}
+% \title{Bridging VLMs and LLMs for Incidenal Findings Management in Abdomen CT}
+% \title{FUSION-CT: Incidental Findings Understanding with Synthetic }
+% \title{RAADAR: Radiology AI Agent for Detection and Automated incidental findings Reporting}
+% \title{BRIDGE-CT: Agentic Pipeline Tools for Incidetanl Findings Detection in Abdominal Computed Tomography}
+
+\author{Idan Tankel\inst{1}\thanks{Equal contribution, Corresponding author}\and
+Nir Mazor\inst{1}\thanks{Equal contribution} \and
+Rafi Brada\inst{1} \and
+Christina LeBedis\inst{2} \and
+Guy Ben-Yosef\inst{1}}
+%
+%
+\authorrunning{I. Tankel et al.}
+% First names are abbreviated in the running head.
+% If there are more than two authors, 'et al.' is used.
+%
+\institute{GE Healthcare Technology and Innovation Center, Niskayuna, USA \and
+Boston Medical Center, Boston, USA \\ \email{itankel@outlook.com}}
+
+
+
+% \author{Anonymized Authors}  %% Added for anonymized MICCAI 2025 submission
+% \authorrunning{Anonymized Author et al.}
+% \institute{Anonymized Affiliations \\
+%     \email{email@anonymized.com}}
+
+    
+\maketitle              % typeset the header of the contribution
+%
+\begin{abstract}
+
+Incidental findings in CT scans, though often benign, can have significant clinical implications and should be reported following established guidelines. Traditional manual inspection by radiologists is time-consuming and variable.
+%
+This paper proposes a novel framework that leverages large language models (LLMs) and foundational vision-language models (VLMs) in a plan-and-execute agentic approach to improve the efficiency and precision of incidental findings detection, classification, and reporting for abdominal CT scans. Given medical guidelines for abdominal organs, the process of managing incidental findings is automated through a planner-executor framework. The planner, based on LLM, generates Python scripts using predefined base functions, while the executor runs these scripts to perform the necessary checks and detections, via VLMs, segmentation models, and image processing subroutines. 
+
+We demonstrate the effectiveness of our approach through experiments on a CT abdominal benchmark for three organs, in a fully automatic end-to-end manner. Our results show that the proposed framework outperforms existing pure VLM-based approaches in terms of accuracy and efficiency. 
+
+\keywords{Incidental Findings Detection \and Abdominal CT \and Vision-Language Models \and Planner-Executor Framework \and Clinical Guidelines}
+
+
+% Authors must provide keywords and are not allowed to remove this Keyword section.
+
+\end{abstract}
+%
+%
+%
+\input{sections/intro}
+
+% \input{sections/related_work}
+
+\input{sections/methods}
+
+\input{sections/exps}
+
+\input{sections/discussion}
+
+%
+\bibliographystyle{splncs04}
+\bibliography{main}
+
+\end{document}
+

@@ -1,0 +1,48 @@
+\begin{table}[t]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{Abdominal Organ } & \textbf{ Random prediction } & \textbf{ Pure MERLIN } & \textbf{ BRIF-CT } \\
+        \hline
+        Liver & 10.0 / -- & 12.5 / 14.33  & 63.09 / 61.38 \\
+        \hline
+        Renal & 16.67 / -- & 48.8 / 14.0 & 60.0 / 61.0 \\
+        \hline
+        Pancreas & 7.14 / -- & 11.17/ 12.96 & 41.48 / 46.32  \\
+        % \hline
+        % Spleen & -- & -- & -- \\
+        \hline
+    \end{tabular}
+    \caption{Accuracy (left, in percentage) and weighted F1 scores (right) for predicting the correct recommendation in managing incidental findings across selected organs using the BRIF-CT and MERLIN models.
+    }
+    \label{tab:multiorgan_classification}
+\end{table}
+
+% \begin{table}[h]
+%     \centering
+%     \begin{tabular}{|c|c|c|c|c|}
+%         \hline
+%         \textbf{Organ} & \textbf{Random} & \textbf{MERLIN} & \textbf{IF-VLAgent (Pre.)} & \textbf{IF-VLAgent (Ft.)} \\
+%         \hline
+%         Prostate & 5 & 35.58 & -- & -- \\
+%         \hline
+%         Liver & 10 & 26.58 (28.38) & (55) & -- \\
+%         \hline
+%         Renal & 3.7 & 0 & (60) (#98) & -- \\
+%         \hline
+%         Gallbladder & 6.25 & 4.54 & -- & -- \\
+%         \hline
+%         Colon & 3.85 & 23.42 & -- & -- \\
+%         \hline
+%         Pancreas & 14.29 & 32.88 & -- & -- \\
+%         \hline
+%         Uterus & 4.35 & 5.85 & -- & -- \\
+%         \hline
+%         Bladder & 6.67 & 9.91 & -- & -- \\
+%         \hline
+%         Lung & 2.44 & 31.53 (31.98) & (50.00) & -- \\  
+%         \hline
+%     \end{tabular}
+%     \caption{Accuracy (in percentage) for predicting risk in incidental findings across nine organs using different models.}
+%     \label{tab:multiorgan_classification}
+% \end{table}
